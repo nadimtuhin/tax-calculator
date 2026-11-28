@@ -4,13 +4,11 @@
     <main id="main-content" tabindex="-1">
       <router-view></router-view>
     </main>
-    <StarModal />
     <ToastHost />
   </div>
 </template>
 
 <script>
-import { defineAsyncComponent } from 'vue'
 import Navbar from './components/Navbar.vue'
 import ToastHost from './components/ToastHost.vue'
 
@@ -18,7 +16,6 @@ export default {
   name: "App",
   components: {
     Navbar,
-    StarModal: defineAsyncComponent(() => import('./components/StarModal.vue')),
     ToastHost
   }
 };
