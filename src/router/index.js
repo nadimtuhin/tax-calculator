@@ -11,6 +11,7 @@ const routes = [
   { path: '/blog', name: 'Blog', component: Blog, meta: ROUTE_META.Blog },
   { path: '/blog/:slug', name: 'BlogPost', component: BlogPost, props: true, meta: ROUTE_META.BlogPost },
   { path: '/referrals', name: 'Referrals', component: Referrals, meta: ROUTE_META.Referrals },
+  { path: '/ask-a-lawyer', redirect: '/referrals' },
   // Back-compat: anything else goes home.
   { path: '/:pathMatch(.*)*', redirect: '/' }
 ]

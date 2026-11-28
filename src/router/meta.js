@@ -19,9 +19,9 @@ export const ROUTE_META = {
       'Plain-language guide to Bangladesh personal income tax from BD Tax Calculator. General information only — not tax advice.'
   },
   Referrals: {
-    title: 'Lawyer Referral Service | BD Tax Calculator',
+    title: 'Ask a Lawyer | BD Tax Calculator',
     description:
-      'Informational overview of tax lawyer referrals in Bangladesh. Online submissions are currently paused; no tax or legal advice provided.'
+      'Informational overview of connecting with independent Bangladesh tax lawyers. Online submissions are currently paused; no tax or legal advice provided.'
   }
 }
 

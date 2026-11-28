@@ -2,10 +2,10 @@
   <div class="referrals-page">
     <div class="referrals-container">
       <header class="referrals-hero">
-        <span class="hero-eyebrow">Referral Service Overview</span>
-        <h1>Independent Bangladesh Tax Lawyer Referrals</h1>
+        <span class="hero-eyebrow">Ask a Lawyer</span>
+        <h1>Ask an Independent Bangladesh Tax Lawyer</h1>
         <p class="hero-subtitle">
-          An informational overview of tax lawyer referrals in Bangladesh for complex income, NBR audit scrutiny, or corporate tax questions. Online inquiry submissions are currently paused.
+          An informational overview of connecting with independent Bangladesh tax lawyers for complex income, NBR audit scrutiny, or cross-border remittance questions. Online inquiry submissions are currently paused.
         </p>
       </header>
 
@@ -13,7 +13,7 @@
       <section class="disclosure-card" role="region" aria-label="Intermediary disclosure and legal notice">
         <div class="disclosure-header">
           <span class="disclosure-badge">Important Disclosure</span>
-          <h2>Referral &amp; Intermediary Service Notice</h2>
+          <h2>Ask a Lawyer: Intermediary Service Notice</h2>
         </div>
         <div class="disclosure-body">
           <p>
@@ -44,10 +44,10 @@
         </p>
       </section>
 
-      <!-- Referral Request Concept Form -->
+      <!-- Ask a Lawyer Concept Form -->
       <section class="form-section" aria-labelledby="form-heading">
         <div class="form-header">
-          <h2 id="form-heading">Request an Introduction (Concept Form)</h2>
+          <h2 id="form-heading">Ask a Lawyer (Concept Form)</h2>
           <p class="form-guidance">
             The form below illustrates the minimal information that will be required once online routing resumes. All controls are strictly disabled.
           </p>
@@ -57,7 +57,7 @@
           <strong>Privacy Safeguard:</strong> Please do <em>not</em> share Taxpayer Identification Numbers (TIN), National ID (NID) numbers, bank account numbers, confidential payroll slips, or detailed personal balance sheets. We only collect high-level topical context.
         </aside>
 
-        <form class="referral-form" @submit.prevent>
+        <form class="referral-form" novalidate @submit.prevent>
           <div class="form-group">
             <label for="ref-name">Full Name <span class="required" aria-hidden="true">*</span></label>
             <input

@@ -14,6 +14,13 @@ describe('prerendered blog HTML (no DOM)', () => {
     })
   })
 
+  test('remittance guides identify non-NBR citations and assessment year', async () => {
+    const html = await render('/blog/wise-remittance-tax-bangladesh-guide')
+    expect(html).toContain('AY 2025–26')
+    expect(html).toContain('Bangladesh Bank Circular')
+    expect(html).toContain('Source documentation')
+  })
+
   test.each(BLOG_POSTS.map((p) => [p.slug, p]))('/blog/%s renders TOC, heading ids, reading time and related guides', async (slug, post) => {
     const html = await render(`/blog/${slug}`)
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)

@@ -29,7 +29,7 @@
       <nav class="primary-nav" aria-label="Site pages">
         <router-link to="/" class="nav-link" exact>Calculator</router-link>
         <router-link to="/blog" class="nav-link" :class="{ 'router-link-active': $route.path.startsWith('/blog') }">Blog</router-link>
-        <router-link to="/referrals" class="nav-link">Lawyer Referral</router-link>
+        <router-link to="/referrals" class="nav-link">Ask a Lawyer</router-link>
       </nav>
 
       <!-- Action buttons -->
