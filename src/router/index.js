@@ -11,6 +11,12 @@ const routes = [
   { path: '/blog', name: 'Blog', component: Blog, meta: ROUTE_META.Blog },
   { path: '/blog/:slug', name: 'BlogPost', component: BlogPost, props: true, meta: ROUTE_META.BlogPost },
   { path: '/referrals', name: 'Referrals', component: Referrals, meta: ROUTE_META.Referrals },
+  ...(import.meta.env.MODE === 'ui-ideas'
+    ? [
+        { path: '/ideas/:concept?', name: 'Ideas', component: () => import('@/pages/ideas/IdeasPage.vue') },
+        { path: '/ideas2/:concept?', name: 'Ideas2', component: () => import('@/pages/ideas2/Ideas2Page.vue') }
+      ]
+    : []),
   // Back-compat: anything else goes home.
   { path: '/:pathMatch(.*)*', redirect: '/' }
 ]
