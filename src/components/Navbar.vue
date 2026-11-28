@@ -82,18 +82,6 @@
             >
           </div>
 
-          <!-- Star modal button for localhost -->
-          <button
-            v-if="isLocalhost"
-            @click="openStarModal"
-            class="action-btn star-btn"
-            aria-label="Open star modal"
-            title="Open Star Modal"
-          >
-            <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
-            <span class="btn-text">Star</span>
-          </button>
-
           <!-- GitHub link -->
           <a
             href="https://github.com/nadimtuhin/tax-calculator"
@@ -115,7 +103,6 @@
 
 <script>
 import { confirmToast, showToast } from '@/utils/toast'
-import { currentHostname, isLocalHostname } from '@/utils/hostname'
 
 export default {
   name: 'Navbar',
@@ -124,21 +111,7 @@ export default {
       resetPending: false,
     };
   },
-  computed: {
-    isLocalhost() {
-      return isLocalHostname(currentHostname());
-    }
-  },
   methods: {
-    openStarModal() {
-      // Use the global method exposed by StarModal
-      if (window.showStarModal) {
-        window.showStarModal();
-      } else {
-        console.warn('StarModal not available');
-        showToast('StarModal component not found or not ready', { variant: 'error' })
-      }
-    },
     populateRandomData() {
       // Generate random taxpayer profile
       const categories = ['general', 'female', 'senior', 'disabled'];
