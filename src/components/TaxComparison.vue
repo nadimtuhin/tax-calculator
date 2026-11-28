@@ -129,10 +129,10 @@
               <table class="breakdown-table">
                 <thead>
                   <tr>
-                    <th>Component</th>
-                    <th>FY {{ fromShort }}</th>
-                    <th>FY {{ toShort }}</th>
-                    <th>Difference</th>
+                    <th scope="col">Component</th>
+                    <th scope="col">FY {{ fromShort }}</th>
+                    <th scope="col">FY {{ toShort }}</th>
+                    <th scope="col">Difference</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -475,7 +475,9 @@ export default {
 }
 
 .result-text {
-  display: none;
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
 }
 
 .payable-change {

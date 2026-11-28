@@ -16,6 +16,7 @@ test.describe('Progressive disclosure', () => {
     await openFresh(page);
     await expect(page.getByLabel('July basic', { exact: true })).toBeVisible();
     await expect(page.getByTestId('hero-payable')).toBeVisible();
+    await expect(page.locator('.comparison-result .result-text')).toBeVisible();
     await expect(page.getByRole('spinbutton', { name: 'DPS amount', exact: true })).toBeHidden();
     await expect(page.getByRole('button', { name: /Investment rebate/ })).toHaveAttribute('aria-expanded', 'false');
   });
