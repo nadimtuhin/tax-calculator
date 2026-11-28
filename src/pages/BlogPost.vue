@@ -30,6 +30,10 @@
               <span>{{ readingTime }}</span>
               <span aria-hidden="true">·</span>
               <span>{{ post.sections.length }} sections</span>
+              <template v-if="post.yearScope">
+                <span aria-hidden="true">·</span>
+                <span>{{ post.yearScope }}</span>
+              </template>
             </p>
           </header>
 
@@ -75,7 +79,7 @@
               <li v-for="source in post.citations" :key="source">
                 <span class="citation-text">{{ citationText(source) }} </span>
                 <a :href="sourceUrl(source)" target="_blank" rel="noopener noreferrer" class="citation-link">
-                  Official NBR Source<span class="sr-only"> (opens in a new tab)</span>
+                  {{ sourceLabel(source) }}<span class="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             </ul>
@@ -274,6 +278,12 @@ export default {
       // Citations end with the official URL; return it or nothing.
       const match = citation.match(/https:\/\/\S+$/)
       return match ? match[0] : undefined
+    },
+    sourceLabel(citation) {
+      const url = this.sourceUrl(citation) || ''
+      if (url.startsWith('https://nbr.gov.bd/')) return 'Official NBR Source'
+      if (url.startsWith('https://www.bb.org.bd/')) return 'Bangladesh Bank Circular'
+      return 'Source documentation'
     },
     citationText(citation) {
       return citation.replace(/\s*https:\/\/\S+$/, '')

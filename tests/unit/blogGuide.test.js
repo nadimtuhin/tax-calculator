@@ -89,7 +89,7 @@ describe('section anchors', () => {
 describe('relatedGuides', () => {
   test('excludes the current guide and keeps the others in order', () => {
     const [a, b, c] = BLOG_POSTS
-    expect(relatedGuides(BLOG_POSTS, b.slug).map((p) => p.slug)).toEqual([a.slug, c.slug])
+    expect(relatedGuides([a, b, c], b.slug).map((p) => p.slug)).toEqual([a.slug, c.slug])
     expect(relatedGuides(BLOG_POSTS, 'missing')).toHaveLength(BLOG_POSTS.length)
   })
 })

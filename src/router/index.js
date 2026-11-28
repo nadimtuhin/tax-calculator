@@ -11,6 +11,7 @@ const routes = [
   { path: '/blog', name: 'Blog', component: Blog, meta: ROUTE_META.Blog },
   { path: '/blog/:slug', name: 'BlogPost', component: BlogPost, props: true, meta: ROUTE_META.BlogPost },
   { path: '/referrals', name: 'Referrals', component: Referrals, meta: ROUTE_META.Referrals },
+  { path: '/ask-a-lawyer', redirect: '/referrals' },
   ...(import.meta.env.MODE === 'ui-ideas'
     ? [
         { path: '/ideas/:concept?', name: 'Ideas', component: () => import('@/pages/ideas/IdeasPage.vue') },

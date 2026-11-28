@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { BLOG_POSTS } from '../../src/data/blogPosts.js';
 import { openCalculator, setMonthlySalary, totalTax, PANEL_2025 } from './helpers/fa2026-flow.js';
 
 test.describe('smoke', () => {
@@ -182,7 +183,7 @@ test.describe('smoke without JavaScript (prerendered HTML)', () => {
     await expect(page.locator('a[href="#tax-day-statutory-deadline"]').first()).toBeAttached();
     await expect(page.locator('h2#tax-day-statutory-deadline')).toBeAttached();
     await expect(page.locator('.article-meta')).toContainText(/\d+ min read/);
-    await expect(page.locator('.related-link')).toHaveCount(2);
+    await expect(page.locator('.related-link')).toHaveCount(BLOG_POSTS.length - 1);
   });
 
   test('a guide links its page stylesheet, so both tables of contents are styled before JS', async ({ page }) => {

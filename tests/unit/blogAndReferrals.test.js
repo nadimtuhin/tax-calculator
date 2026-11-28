@@ -29,7 +29,7 @@ function createTestRouter() {
 
 describe('Blog and Statutory Guides', () => {
   test('all blog posts have required statutory fields, citations, and non-empty content', () => {
-    expect(BLOG_POSTS.length).toBe(3)
+    expect(BLOG_POSTS.length).toBe(7)
 
     BLOG_POSTS.forEach((post) => {
       expect(post.slug).toBeTruthy()
@@ -38,10 +38,9 @@ describe('Blog and Statutory Guides', () => {
       expect(post.citations.length).toBeGreaterThan(0)
       expect(post.sections.length).toBeGreaterThan(0)
 
-      post.citations.forEach((citation) => {
-        expect(citation).toMatch(/Income Tax Act/i)
-        expect(citation).toMatch(/https:\/\/nbr\.gov\.bd\//)
-      })
+      expect(post.citations).toEqual(expect.arrayContaining([
+        expect.stringMatching(/Income Tax Act.*https:\/\/nbr\.gov\.bd\//i)
+      ]))
 
       // Ensure every post has a disclaimer
       const hasDisclaimer = post.sections.some(
@@ -242,7 +241,8 @@ describe('Application Router & Route Metadata', () => {
     expect(blogRoute.meta.title).toContain('Blog')
 
     const referralsRoute = appRouter.getRoutes().find((r) => r.name === 'Referrals')
-    expect(referralsRoute.meta.title).toContain('Lawyer Referral Service')
+    expect(referralsRoute.meta.title).toContain('Ask a Lawyer')
+    expect(appRouter.resolve('/ask-a-lawyer').matched[0].redirect).toBe('/referrals')
   })
 })
 
