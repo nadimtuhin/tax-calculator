@@ -175,7 +175,7 @@ test.describe('smoke without JavaScript (prerendered HTML)', () => {
     await expect(page).toHaveTitle(/Section 78 Investment Rebate/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://tax.nadimtuhin.com/blog/${slug}`);
     await expect(page.locator('h1')).toContainText(/Section 78/);
-    await expect(page.locator('main p').first()).toBeVisible();
+    await expect(page.locator('article .article-lead')).toBeVisible();
   });
 
   test('a guide serves its table of contents, reading time and related guides', async ({ page }) => {
