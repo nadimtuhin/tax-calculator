@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { categoryRadios, selectCategory, selectedCategory } from './helpers/category.js';
+import { openCalculator, setMonthlySalary } from './helpers/fa2026-flow.js';
 
 test.describe('Core Tax Calculator Functionality', () => {
   test.beforeEach(async ({ page }) => {
@@ -30,16 +31,21 @@ test.describe('Core Tax Calculator Functionality', () => {
   });
 
   test('should allow salary input and show calculations', async ({ page }) => {
-    // Find the first salary input and enter a value
-    const salaryInput = page.locator('input[type="number"]').first();
-    await salaryInput.fill('50000');
-    
-    // Wait for calculations to update
-    await page.waitForTimeout(500);
-    
-    // Check if calculations table is visible
-    const table = page.locator('table').first();
-    await expect(table).toBeVisible();
+    // Use the same setup as the passing smoke test: wait for the app, then fill
+    // July basic (copied to later months). 100,000/month yields a non-zero payable.
+    await openCalculator(page);
+    await setMonthlySalary(page, 100000);
+    const payable = page.getByTestId('hero-payable');
+    await expect(payable).toBeVisible();
+    await expect.poll(async () => (await payable.innerText()).replace(/\s/g, '')).not.toBe('৳0');
+
+    // The first table in the DOM is inside the collapsed "View Detailed Breakdown"
+    // <details> on the hero card. Open the year-by-year disclosure instead.
+    const breakdown = page.getByRole('button', { name: /Full tax breakdown/ });
+    if ((await breakdown.getAttribute('aria-expanded')) !== 'true') {
+      await breakdown.click();
+    }
+    await expect(page.locator('.comparison-col table').first()).toBeVisible();
   });
 
   test('should allow taxpayer profile selection', async ({ page }) => {
@@ -56,8 +62,8 @@ test.describe('Core Tax Calculator Functionality', () => {
   });
 
   test('should show navbar action buttons', async ({ page }) => {
-    // Check if action buttons are visible (6 total: Random, Export, Import, Reset, Star, GitHub)
-    await expect(page.locator('.action-btn')).toHaveCount(6);
+    // 5 total after #121 removed the unsolicited Star prompt: Random, Export, Import, Reset, GitHub
+    await expect(page.locator('.action-btn')).toHaveCount(5);
     
     // Check specific buttons exist (on mobile, text might be hidden)
     const viewport = page.viewportSize();
