@@ -29,7 +29,7 @@
       <nav class="primary-nav" aria-label="Site pages">
         <router-link to="/" class="nav-link" exact>Calculator</router-link>
         <router-link to="/blog" class="nav-link" :class="{ 'router-link-active': $route.path.startsWith('/blog') }">Blog</router-link>
-        <router-link to="/referrals" class="nav-link">Lawyer Referral</router-link>
+        <router-link to="/referrals" class="nav-link">Ask a Lawyer</router-link>
       </nav>
 
       <!-- Action buttons -->
@@ -82,18 +82,6 @@
             >
           </div>
 
-          <!-- Star modal button for localhost -->
-          <button
-            v-if="isLocalhost"
-            @click="openStarModal"
-            class="action-btn star-btn"
-            aria-label="Open star modal"
-            title="Open Star Modal"
-          >
-            <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
-            <span class="btn-text">Star</span>
-          </button>
-
           <!-- GitHub link -->
           <a
             href="https://github.com/nadimtuhin/tax-calculator"
@@ -115,7 +103,6 @@
 
 <script>
 import { confirmToast, showToast } from '@/utils/toast'
-import { currentHostname, isLocalHostname } from '@/utils/hostname'
 
 export default {
   name: 'Navbar',
@@ -124,21 +111,7 @@ export default {
       resetPending: false,
     };
   },
-  computed: {
-    isLocalhost() {
-      return isLocalHostname(currentHostname());
-    }
-  },
   methods: {
-    openStarModal() {
-      // Use the global method exposed by StarModal
-      if (window.showStarModal) {
-        window.showStarModal();
-      } else {
-        console.warn('StarModal not available');
-        showToast('StarModal component not found or not ready', { variant: 'error' })
-      }
-    },
     populateRandomData() {
       // Generate random taxpayer profile
       const categories = ['general', 'female', 'senior', 'disabled'];
@@ -312,10 +285,10 @@ export default {
 }
 
 .navbar {
-  background: var(--surface);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -389,16 +362,7 @@ export default {
 }
 
 .brand-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  line-height: 1.4;
+  display: none;
 }
 
 .primary-nav {
@@ -432,8 +396,9 @@ export default {
 }
 
 .nav-link.router-link-active {
-  color: var(--accent);
-  background: var(--accent-soft);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--text);
+  border-radius: 0;
 }
 
 .action-buttons,
@@ -444,9 +409,7 @@ export default {
 }
 
 .data-actions {
-  padding-right: var(--space-2);
-  margin-right: var(--space-1);
-  border-right: 1px solid var(--border);
+  padding-right: var(--space-1);
 }
 
 .action-btn {
@@ -475,9 +438,7 @@ export default {
 }
 
 .github-btn {
-  border-color: var(--border);
-  background: var(--surface-muted);
-  color: var(--text);
+  color: var(--text-muted);
 }
 
 .github-btn:hover {
@@ -493,21 +454,19 @@ export default {
   flex-shrink: 0;
 }
 
-@media (max-width: 860px) {
-  .btn-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
+.btn-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
-  .action-btn {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0;
-  }
+.action-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
 }
 
 @media (max-width: 639px) {

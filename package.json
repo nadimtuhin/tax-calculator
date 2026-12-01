@@ -9,7 +9,7 @@
   "scripts": {
     "serve": "vite",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.js --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint --fix src/",
     "test": "vitest run",
@@ -51,8 +51,27 @@
     "vitest": "^4.1.12",
     "vue-eslint-parser": "^10.4.0"
   },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not ie <= 8"
+  ],
   "resolutions": {
-    "@vue/server-renderer": "3.5.42",
+    "ansi-regex": "^5.0.1",
+    "cross-spawn": "^7.0.6",
+    "json5": "^2.2.3",
+    "js-yaml": "^4.3.2",
+    "**/@istanbuljs/load-nyc-config/js-yaml": "^3.15.2",
+    "shell-quote": "^1.11.0",
+    "source-map-js": "^1.2.2",
+    "postcss": "^8.5.18",
+    "browserslist": "^4.28.7",
+    "fast-uri": "^3.1.7",
+    "joi": "^17.13.9",
+    "launch-editor": "^2.14.2",
+    "express": "4.22.3",
+    "body-parser": "1.20.9",
+    "qs": "6.16.2",
     "**/js-beautify/glob": "^14.0.2",
     "**/editorconfig/minimatch": "^11.0.1"
   },

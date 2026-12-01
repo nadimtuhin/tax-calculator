@@ -6,7 +6,6 @@ import ToastHost from '@/components/ToastHost.vue';
 import salariesStore from '@/store/salaries';
 import breakdownStore from '@/store/breakdown';
 import { clearToasts, dismissToast, toastState } from '@/utils/toast';
-import * as hostnameUtils from '@/utils/hostname';
 
 // Mock window methods
 global.URL.createObjectURL = vi.fn(() => 'mock-url');
@@ -39,13 +38,8 @@ describe('Navbar Component', () => {
   let wrapper;
   let store;
   let router;
-  let hostnameSpy;
 
   beforeEach(() => {
-    // jsdom cannot change window.location.hostname mid-test, so stub the one function
-    // Navbar uses to read it. Tests that care about the hostname set a return value.
-    hostnameSpy = vi.spyOn(hostnameUtils, 'currentHostname');
-
     store = createStore({
       modules: {
         salaries: {
@@ -167,114 +161,7 @@ describe('Navbar Component', () => {
       const dataActions = wrapper.find('.data-actions');
       expect(dataActions.exists()).toBe(false);
     });
-
-    test('should show star button only on localhost', () => {
-      hostnameSpy.mockReturnValue('localhost');
-      wrapper = mount(Navbar, {
-        global: {
-          plugins: [store, router]
-        }
-      });
-
-      expect(wrapper.find('.star-btn').exists()).toBe(true);
-    });
-
-    test('should hide star button when not on localhost', () => {
-      hostnameSpy.mockReturnValue('tax.nadimtuhin.com');
-      wrapper = mount(Navbar, {
-        global: {
-          plugins: [store, router]
-        }
-      });
-
-      expect(wrapper.find('.star-btn').exists()).toBe(false);
-    });
   });
-
-  describe('Computed Properties', () => {
-    const mountWithHostname = (hostname) => {
-      hostnameSpy.mockReturnValue(hostname);
-      return mount(Navbar, {
-        global: {
-          plugins: [store, router]
-        }
-      });
-    };
-
-    test('isLocalhost should detect localhost correctly', () => {
-      wrapper = mountWithHostname('localhost');
-      expect(wrapper.vm.isLocalhost).toBe(true);
-    });
-
-    test('isLocalhost should detect 127.0.0.1 correctly', () => {
-      wrapper = mountWithHostname('127.0.0.1');
-      expect(wrapper.vm.isLocalhost).toBe(true);
-    });
-
-    test('isLocalhost should return false for other hostnames', () => {
-      for (const hostname of ['tax.nadimtuhin.com', 'localhost.example.com', '127.0.0.2', '']) {
-        wrapper = mountWithHostname(hostname);
-        expect(wrapper.vm.isLocalhost).toBe(false);
-        wrapper.unmount();
-        wrapper = null;
-      }
-    });
-
-    test('isLocalhost reads the real jsdom hostname when not stubbed', () => {
-      hostnameSpy.mockRestore();
-      wrapper = mount(Navbar, {
-        global: {
-          plugins: [store, router]
-        }
-      });
-      // jest-environment-jsdom serves tests from http://localhost/
-      expect(window.location.hostname).toBe('localhost');
-      expect(wrapper.vm.isLocalhost).toBe(true);
-    });
-  });
-
-  describe('Star Modal Functionality', () => {
-    beforeEach(() => {
-      hostnameSpy.mockReturnValue('localhost');
-      wrapper = mount(Navbar, {
-        global: {
-          plugins: [store, router]
-        }
-      });
-    });
-
-    test('should call window.showStarModal when star button is clicked', async () => {
-      const mockShowStarModal = vi.fn();
-      window.showStarModal = mockShowStarModal;
-
-      const starBtn = wrapper.find('.star-btn');
-      await starBtn.trigger('click');
-
-      expect(mockShowStarModal).toHaveBeenCalled();
-      delete window.showStarModal;
-    });
-
-    test('should show alert when showStarModal is not available', async () => {
-      window.showStarModal = undefined;
-      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-
-      const starBtn = wrapper.find('.star-btn');
-      await starBtn.trigger('click');
-
-      expect(consoleSpy).toHaveBeenCalledWith('StarModal not available');
-      expect(toastState.items).toEqual([
-        expect.objectContaining({
-          message: 'StarModal component not found or not ready',
-          variant: 'error',
-        }),
-      ]);
-      expect(window.alert).not.toHaveBeenCalled();
-
-      consoleSpy.mockRestore();
-      delete window.showStarModal;
-    });
-  });
-
   describe('Random Data Generation', () => {
     beforeEach(async () => {
       await router.push('/');
@@ -694,32 +581,12 @@ describe('Navbar Component', () => {
     });
 
     test('should have all required methods', () => {
-      expect(typeof wrapper.vm.openStarModal).toBe('function');
       expect(typeof wrapper.vm.populateRandomData).toBe('function');
       expect(typeof wrapper.vm.triggerFileInput).toBe('function');
       expect(typeof wrapper.vm.exportData).toBe('function');
       expect(typeof wrapper.vm.resetData).toBe('function');
       expect(typeof wrapper.vm.importData).toBe('function');
     });
-
-    test('shows a toast when the star modal is not ready', () => {
-      window.showStarModal = undefined;
-      const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-
-      wrapper.vm.openStarModal();
-
-      expect(consoleSpy).toHaveBeenCalledWith('StarModal not available');
-      expect(toastState.items).toEqual([
-        expect.objectContaining({
-          message: 'StarModal component not found or not ready',
-          variant: 'error',
-        }),
-      ]);
-      expect(window.alert).not.toHaveBeenCalled();
-      expect(window.confirm).not.toHaveBeenCalled();
-      expect(window.prompt).not.toHaveBeenCalled();
-    });
-
     test('triggerFileInput should click file input', () => {
       const fileInput = wrapper.find('input[type="file"]');
       expect(fileInput.exists()).toBe(true);
