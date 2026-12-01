@@ -138,6 +138,11 @@ test.describe('blog guide navigation', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(`/blog/${slug}`);
+    // The prerendered page is replaced by the client render; read the TOC only once that has settled,
+    // or the ids come from DOM that is about to be swapped out (flaky on slower engines).
+    // (Not networkidle: the page's Google Fonts/Tag Manager requests can keep it from ever idling in WebKit.)
+    await page.locator('[data-v-app]').waitFor({ state: 'attached' });
+    await expect(page.locator('.toc-rail .toc-link').nth(2)).toBeVisible();
     const ids = await page.locator('.toc-rail .toc-link').evaluateAll((links) => links.map((a) => a.getAttribute('href').slice(1)));
     const placeHeading = (id, y) =>
       page.evaluate(([id, y]) => {
@@ -175,7 +180,7 @@ test.describe('smoke without JavaScript (prerendered HTML)', () => {
     await expect(page).toHaveTitle(/Section 78 Investment Rebate/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://tax.nadimtuhin.com/blog/${slug}`);
     await expect(page.locator('h1')).toContainText(/Section 78/);
-    await expect(page.locator('main p').first()).toBeVisible();
+    await expect(page.locator('article .article-lead')).toBeVisible();
   });
 
   test('a guide serves its table of contents, reading time and related guides', async ({ page }) => {

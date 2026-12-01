@@ -185,6 +185,10 @@ export default {
       this.$nextTick(() => {
         if (this.$refs.inlineToc) this.$refs.inlineToc.open = false
         const target = this.scrollToHash()
+        // Firefox restores the entry's saved scroll after popstate, and that saved position can be
+        // stale (a smooth TOC scroll was still running when the reader left). The URL hash is the
+        // reader's place, so apply it again once the browser's own restoration has run.
+        if (target) requestAnimationFrame(() => requestAnimationFrame(() => this.scrollToHash()))
         // vue-router saves the page's scroll position in history.state when leaving it, so Back
         // returns to where the reader was; a newly opened guide has none and starts at the top.
         if (!target) window.scrollTo(window.history.state?.scroll ?? { top: 0 })
