@@ -12,7 +12,7 @@
 
 ## Hosting
 - `vercel.json`: `framework: vite`, `buildCommand`, `outputDirectory: dist`, and an SPA fallback rewrite (`/((?!api/).*)` → `/index.html`) after `/mcp`. Vercel's Vue CLI preset had a built-in SPA fallback and the Vite preset doesn't, so without the rewrite `/blog/<slug>` deep links would 404. `functions` untouched.
-- `netlify.toml`: `[build] command = "yarn build"`, `publish = "dist"`. `public/_redirects` is still copied to dist.
+- `netlify.toml`: master already carries `[build] command = "yarn build"`, `publish = "dist"` and Node 22; this branch must not declare `[build]` a second time (duplicate TOML tables fail the Netlify deploy preview). `public/_redirects` is still copied to dist.
 
 ## Verification
 - `yarn test`: 34 files / 1009 tests, same as Jest before.

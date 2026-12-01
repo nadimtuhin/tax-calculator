@@ -9,7 +9,3 @@
 
 [context.deploy-preview.environment]
   NODE_VERSION = "22"
-
-[build]
-  command = "yarn build"
-  publish = "dist"
